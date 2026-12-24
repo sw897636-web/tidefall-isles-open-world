@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tidefall Isles — Light the Five Lighthouses</title>
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="vignette"></div>
+
+<header id="title-card">
+  <h1>TIDEFALL ISLES</h1>
+  <p>Light the five lighthouses before the tide takes the ruins back.</p>
+</header>
+
+<div id="compass" aria-label="Compass">
+  <div id="compass-strip"></div>
+  <div id="compass-needle"></div>
+</div>
+
+<section id="quest-panel" aria-label="Quest log">
+  <h2>QUEST LOG</h2>
+  <p id="quest-title">The Five Lights</p>
+  <p id="quest-text">Follow the gold route. Hike the hills, row the channels, and light every lighthouse.</p>
+  <ul id="quest-list"></ul>
+  <div id="tide-meter">
+    <span id="tide-label">Tide falling</span>
+    <div id="tide-track"><div id="tide-fill"></div></div>
+  </div>
+</section>
+
+<div id="stats-panel">
+  <div class="stat"><span class="stat-icon beacon-icon"></span><b id="lit-count">0 / 5</b><small>lighthouses lit</small></div>
+  <div class="stat"><span class="stat-icon shard-icon"></span><b id="shard-count">0 / 12</b><small>star shards</small></div>
+  <div class="stat"><span class="stat-icon clock-icon"></span><b id="clock">08:00</b><small id="day-label">day 1</small></div>
+</div>
+
+<div id="minimap-wrap">
+  <canvas id="minimap" width="220" height="220"></canvas>
+  <span id="minimap-caption">TIDEFALL CHART</span>
+</div>
+
+<div id="prompt" hidden></div>
+<div id="toast" hidden></div>
+<div id="banner" hidden>
+  <h2>ALL FIVE LIGHTS BURN</h2>
+  <p>The archipelago is safe tonight. Keep exploring, or press R to sail again.</p>
+</div>
+
+<footer id="controls-bar">
+  <span><kbd>W A S D</kbd> move</span>
+  <span><kbd>Mouse drag</kbd> look</span>
+  <span><kbd>Wheel</kbd> zoom</span>
+  <span><kbd>Shift</kbd> sprint</span>
+  <span><kbd>Space</kbd> jump</span>
+  <span><kbd>E</kbd> light / board boat</span>
+  <span><kbd>M</kbd> chart</span>
+</footer>
+
+<div id="touch-controls">
+  <div id="stick"><div id="stick-knob"></div></div>
+  <button id="touch-action" type="button">E</button>
+  <button id="touch-jump" type="button">Jump</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
