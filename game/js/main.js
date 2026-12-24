@@ -372,6 +372,7 @@ function frame(timestamp) {
   }
   const speedFeel = Math.min(1, keeper.speed / 30);
   rig.fov += (1.08 + speedFeel * 0.1 - rig.fov) * Math.min(1, deltaSeconds * 3.2);
+  rig.pullFactor = (rig.pullFactor ?? 0) + (speedFeel - (rig.pullFactor ?? 0)) * Math.min(1, deltaSeconds * 2.4);
   if (!state.tideHintShown && state.tideLevel < -1.9 && !state.shotMode) {
     state.tideHintShown = true;
     showToast(hud, "Something glints where the sea withdrew — search the ruin ring at low tide.", state.elapsedSeconds, 5);
@@ -433,6 +434,7 @@ function frame(timestamp) {
     quest, keeper, nextLighthouse: next, tideLevel: state.tideLevel,
     elapsedSeconds: state.elapsedSeconds, timeOfDay: state.timeOfDay, day: state.day,
     lit: litCount(quest), shardsCollected: shards.filter((s) => s.collected).length,
+    lowTideShards: shards.filter((s) => !s.collected && terrainHeightAt(s.x, s.z) < 0.6).length,
     prompt: state.prompt, allLit: state.allLit, cameraYaw: rig.yaw,
   });
 

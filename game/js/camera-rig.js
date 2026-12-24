@@ -38,10 +38,11 @@ export function updateCameraRig(rig, focus, deltaSeconds, snap = false) {
     focus.z + rightZ * rig.sideOffset,
   ];
   rig.dip = Math.max(0, rig.dip - deltaSeconds * 2.4);
-  const horizontal = Math.cos(rig.pitch) * rig.distance;
+  const pulledDistance = rig.distance * (1 + (rig.pullFactor ?? 0) * 0.2);
+  const horizontal = Math.cos(rig.pitch) * pulledDistance;
   const wantedEye = [
     focus.x - Math.sin(rig.yaw) * horizontal,
-    focus.y + 4.2 + Math.sin(rig.pitch) * rig.distance,
+    focus.y + 4.2 + Math.sin(rig.pitch) * pulledDistance,
     focus.z - Math.cos(rig.yaw) * horizontal,
   ];
   const groundAtEye = terrainHeightAt(wantedEye[0], wantedEye[2]) + 2.6;

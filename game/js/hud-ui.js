@@ -69,7 +69,8 @@ export function updateHud(hud, state) {
 
   const tideFraction = (state.tideLevel + 2.5) / 5;
   hud.tideFill.style.width = `${Math.round(tideFraction * 100)}%`;
-  hud.tideLabel.textContent = `${tidePhaseName(state.elapsedSeconds)} · low in ${secondsToLowTide(state.elapsedSeconds)}s`;
+  const shardNote = state.lowTideShards > 0 ? ` · ${state.lowTideShards} shards need low tide` : "";
+  hud.tideLabel.textContent = `${tidePhaseName(state.elapsedSeconds)} · low in ${secondsToLowTide(state.elapsedSeconds)}s${shardNote}`;
   hud.litCount.textContent = `${state.lit} / 5`;
   hud.shardCount.textContent = `${state.shardsCollected} / 12`;
   const hours = Math.floor(state.timeOfDay);

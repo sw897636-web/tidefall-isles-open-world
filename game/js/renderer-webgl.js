@@ -301,8 +301,8 @@ export function drawMesh(renderer, mesh, mvp, model, options = {}) {
   gl.uniformMatrix4fv(shader.uniforms.uMvp, false, mvp);
   gl.uniformMatrix4fv(shader.uniforms.uModel, false, model);
   gl.uniform3fv(shader.uniforms.uFogColour, options.fogColour ?? [0.75, 0.85, 0.92]);
-  gl.uniform1f(shader.uniforms.uFogNear, options.fogNear ?? 260);
-  gl.uniform1f(shader.uniforms.uFogFar, options.fogFar ?? 1050);
+  gl.uniform1f(shader.uniforms.uFogNear, options.fogNear ?? 215);
+  gl.uniform1f(shader.uniforms.uFogFar, options.fogFar ?? 920);
   gl.uniform1f(shader.uniforms.uAlpha, options.alpha ?? 1);
   gl.uniform3fv(shader.uniforms.uTint, options.tint ?? [1, 1, 1]);
   if ((options.alpha ?? 1) < 1) {
