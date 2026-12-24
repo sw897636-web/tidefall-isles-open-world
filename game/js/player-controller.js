@@ -59,6 +59,7 @@ export function updateKeeperOnFoot(keeper, input, cameraYaw, deltaSeconds, tideL
     keeper.y += keeper.verticalVelocity * deltaSeconds;
     if (keeper.y <= floorY) {
       keeper.y = floorY;
+      keeper.landingDip = Math.min(0.85, Math.abs(keeper.verticalVelocity) * 0.045);
       keeper.verticalVelocity = 0;
       keeper.grounded = true;
     }

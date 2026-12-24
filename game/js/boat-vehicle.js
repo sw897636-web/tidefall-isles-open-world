@@ -65,9 +65,11 @@ export function buildBoatMesh(gl, boat, tideLevel, elapsedSeconds) {
   const { x, z, heading } = boat;
   const cos = Math.cos(heading);
   const sin = Math.sin(heading);
-  const local = (lx, ly, lz) => [x + lx * cos + lz * sin, y + ly, z - lx * sin + lz * cos];
   const pitch = Math.sin(elapsedSeconds * 1.2 + boat.oarPhase * 0.4) * 0.035
     + Math.min(0.09, Math.abs(boat.speed) * 0.0022);
+  const lean = Math.sin(elapsedSeconds * 0.95 + boat.z * 0.03) * 0.045
+    + (boat.aboard ? Math.sin(boat.oarPhase) * Math.min(0.06, Math.abs(boat.speed) * 0.002) : 0);
+  const local = (lx, ly, lz) => [x + lx * cos + lz * sin, y + ly + lx * lean, z - lx * sin + lz * cos];
   const hull = [0.55, 0.36, 0.2];
   const hullTrim = [0.82, 0.26, 0.22];
   const deck = [0.72, 0.56, 0.36];

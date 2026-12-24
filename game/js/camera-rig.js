@@ -10,6 +10,9 @@ export function createCameraRig() {
     yaw: Math.PI * 0.92,
     pitch: 0.34,
     distance: 30,
+    fov: 1.08,
+    dip: 0,
+    sideOffset: 0,
     eye: [0, 40, 300],
     target: [0, 12, 238],
   };
@@ -27,7 +30,14 @@ export function zoomCameraByWheel(rig, deltaY) {
 // Eases the eye toward its orbit position; the lag is what gives movement
 // weight instead of a camera welded to the character's back.
 export function updateCameraRig(rig, focus, deltaSeconds, snap = false) {
-  const wantedTarget = [focus.x, focus.y + 4.2, focus.z];
+  const rightX = Math.cos(rig.yaw);
+  const rightZ = -Math.sin(rig.yaw);
+  const wantedTarget = [
+    focus.x + rightX * rig.sideOffset,
+    focus.y + 4.2 - rig.dip,
+    focus.z + rightZ * rig.sideOffset,
+  ];
+  rig.dip = Math.max(0, rig.dip - deltaSeconds * 2.4);
   const horizontal = Math.cos(rig.pitch) * rig.distance;
   const wantedEye = [
     focus.x - Math.sin(rig.yaw) * horizontal,
@@ -45,7 +55,7 @@ export function updateCameraRig(rig, focus, deltaSeconds, snap = false) {
 }
 
 export function cameraViewProjection(rig, aspect) {
-  const projection = perspectiveMatrix(1.08, aspect, 0.5, 2400);
+  const projection = perspectiveMatrix(rig.fov, aspect, 0.5, 2400);
   const view = lookAtMatrix(rig.eye, rig.target);
   return { viewProjection: multiplyMat4(projection, view), projection, view };
 }

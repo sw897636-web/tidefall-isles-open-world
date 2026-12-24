@@ -311,7 +311,8 @@ function applyShotPreset(name) {
     updateCameraRig(rig, keeper, 0, true);
   };
   if (name === "cover") {
-    place(6, 62, 0.2, 0.34, 47, 9.6, 42, ["harbor", "peak"], 2);
+    place(6, 62, 0.2, 0.34, 47, 8.3, 42, ["harbor", "peak"], 2);
+    rig.sideOffset = -8.5;
     boat.x = -4;
     boat.z = 302;
     boat.heading = 3.0;
@@ -365,6 +366,16 @@ function frame(timestamp) {
     updateKeeperOnFoot(keeper, input, rig.yaw, deltaSeconds, state.tideLevel, colliders);
   }
   if (!state.shotMode) collectNearbyShards();
+  if (keeper.landingDip) {
+    rig.dip = keeper.landingDip;
+    keeper.landingDip = 0;
+  }
+  const speedFeel = Math.min(1, keeper.speed / 30);
+  rig.fov += (1.08 + speedFeel * 0.1 - rig.fov) * Math.min(1, deltaSeconds * 3.2);
+  if (!state.tideHintShown && state.tideLevel < -1.9 && !state.shotMode) {
+    state.tideHintShown = true;
+    showToast(hud, "Something glints where the sea withdrew — search the ruin ring at low tide.", state.elapsedSeconds, 5);
+  }
   refreshPrompt();
   updateCameraRig(rig, keeper, deltaSeconds, Boolean(state.shotMode));
 
